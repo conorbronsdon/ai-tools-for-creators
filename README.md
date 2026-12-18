@@ -65,6 +65,7 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 |-------|-------------|--------|
 | [angel-diligence](https://github.com/conorbronsdon/agent-skills/tree/main/angel-diligence) | Pre-investment research and deal-memo generation. Parallel web research with strict citation rules; separates verified facts from claims; ends in a verdict scaffold, never an invest/pass call. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [guest-circuit](https://github.com/conorbronsdon/agent-skills/tree/main/guest-circuit) | Map a prospective podcast guest's appearance circuit — where they've been, their stump speech, and the unclaimed angle for your show. Uses Podcast Index when configured, web search otherwise. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [healthvietnam-skills](https://github.com/healthvietnam/healthvietnam.com) | Five `SKILL.md` clinical, nutrition, maternal wellness, medical Q&A, and 15-language SEA health navigation skills paired with a zero-auth read-only Remote MCP (`https://healthvietnam.com/mcp`) and 16 browser-private WHO-APAC clinical calculators (non-diagnostic reference; avoid PHI). CC-BY-4.0. | [@healthvietnam](https://github.com/healthvietnam) |
 
 ## MCP Servers
 
