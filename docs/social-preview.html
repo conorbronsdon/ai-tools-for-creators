@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Social preview</title>
+<!-- Higgsfield, model auto (nano_banana_3). Prompt:
+Wide landscape artwork for a software project's link card.
+Subject: a workshop pegboard where a creator's tools hang neatly on pegs: a studio microphone, a fountain pen, a pair of headphones, a small film camera, scissors and a paintbrush; one peg holds only the painted outline of a missing tool, and that tool, a hand-crank pencil sharpener, sits on the shelf just below, ready to use.
+Medium: cut-paper collage, layered colored card with visible paper fibre, torn and scissor-cut edges, soft real shadows between layers.
+Composition: pegboard and tools fill the right half; the left half is one calm plain sheet of light cream paper for text added later.
+Palette: light cream, warm orange, deep teal.
+No people or hands. No text, letters, numbers, logos, brand marks, watermarks or interface elements. -->
+<!-- Render with card.py from https://github.com/conorbronsdon/agent-skills/tree/main/social-preview -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+:root{--sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+.copy{display:flex;flex-direction:column}
+h1{font:700 60px/1.05 var(--mono);letter-spacing:-2px}
+.headline{font-size:39px;line-height:1.22;font-weight:600;margin-top:30px}
+.support{font-size:25px;line-height:1.4;color:var(--muted);margin-top:22px}
+.foot{margin-top:auto;font-size:21px;color:var(--muted)}
+body{color:#fffdf6;font-family:var(--sans)}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.copy{position:absolute;left:64px;top:60px;bottom:60px}
+h1{font:750 64px/1.04 var(--sans)}.foot{color:inherit}
+.art{object-position:right 30%}body{color:#1f2a2e}.copy{width:520px}.support{color:#4d4a42}
+</style></head><body>
+<img class="art" src="social-preview-assets/art.jpg" alt=""><div class="copy"><h1>AI Tools for Creators</h1><p class="headline">Anyone can add a tool. A check mark means it’s been used in real work.</p><p class="support">AI skills, MCP servers and workflow tools</p><p class="foot">Conor Bronsdon &middot; Chain of Thought</p></div>
+</body></html>
