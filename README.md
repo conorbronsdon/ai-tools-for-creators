@@ -97,6 +97,7 @@ MCP servers give AI agents access to real tools and data.
 | Server | What it does | Author |
 |--------|-------------|--------|
 | [gws-mcp-server](https://github.com/conorbronsdon/gws-mcp-server) | Google Workspace access — 67 curated tools across Gmail, Calendar, Drive, Sheets, Docs, Slides, Tasks, and Contacts (61 enabled by default). Built on the official `gws` CLI. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| ✅ [Omnigraph](https://github.com/ModernRelay/omnigraph) | Open-source graph database that gives your agents a shared, searchable memory, with a branch to review before changes go in. Includes an MCP server and an agent skill. Modern Relay, which makes it, sponsors the maintainer's podcast. | [@ModernRelay](https://github.com/ModernRelay) |
 
 ### Social & Distribution
 
@@ -112,6 +113,7 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 | [Vane](https://vaneapp.dev) | Post scheduler with an MCP server. Covers Bluesky, Mastodon, Telegram, Discord, Slack, Dev.to, and Hashnode. Paid after a free trial. | [@ULTRAAAA3000](https://github.com/ULTRAAAA3000) |
 | [Typefully](https://typefully.com) | Hosted drafting and scheduling for X, LinkedIn, Threads, Bluesky, Mastodon, and Substack Notes, with an [official REST API, hosted MCP, and Agent Skill](https://typefully.com/ai-agents). Its OAuth connections live with the service, so the per-platform app-review gating below stops being your problem: an agent drafts through the API and your connected accounts publish on schedule. Planned drafts sit on the calendar inert until confirmed, which makes a clean review gate for agent-written copy, and media upload works over the API (tested with 15-25MB video clips). Publish volume is tier-gated. | [Typefully](https://typefully.com) |
 | [BulkPublish](https://www.bulkpublish.com) | Hosted scheduler for 15 social networks with an MCP server and an [open-source toolkit](https://github.com/bulkpublish/bulkpublish-ai-toolkit). Free plan for three accounts. | [@azeemkafridi](https://github.com/azeemkafridi) |
+| [postiz-mcp](https://github.com/solomonneas/postiz-mcp) | Connect an agent to your own Postiz instance to draft, schedule, and publish posts and read analytics. Writing and deleting are off until you turn them on. MIT. | [@solomonneas](https://github.com/solomonneas) |
 
 **What actually gates you.** Posting is the last mile and the easy part. The work is upstream, and no scheduler removes it — self-hosted tools take your credentials, they don't lend you theirs:
 
@@ -121,7 +123,7 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 - **LinkedIn** — the most restrictive of the major platforms. Publishing runs through the Community Management API, which needs a registered company, a verified Page, and a two-tier app review. There is no quick path for individual developers.
 - **Bluesky** — the exception. App passwords, no review, no paid tier, open protocol. If you want one platform automated this week, it's this one.
 
-**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It isn't in the table above yet, and nobody here has run it against a live instance.
+**Postiz and MCP.** Postiz has its own MCP server and CLI, both on Postiz Cloud and for instances you host. `postiz-mcp` in the table above is a third-party alternative. Nobody here has run it against a live instance.
 
 **On finding the Bluesky one.** Searching GitHub for a Bluesky MCP returns a dozen-plus results, and sorting by stars is actively misleading here — the most-starred was last touched in April 2025. `atproto-mcp` sits at single-digit stars and is the only one that's actually maintained, published to npm, and annotated properly. Worth remembering when a category looks abandoned: it may just be badly sorted.
 
