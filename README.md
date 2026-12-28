@@ -2,7 +2,7 @@
 
 # AI Tools for Creators
 
-A curated collection of AI skills, MCP servers, and workflow tools for content creators.
+A community list of AI skills, MCP servers, and workflow tools for content creators.
 
 [![GitHub stars](https://img.shields.io/github/stars/conorbronsdon/ai-tools-for-creators?style=social&cacheSeconds=3600)](https://github.com/conorbronsdon/ai-tools-for-creators/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -14,7 +14,11 @@ A curated collection of AI skills, MCP servers, and workflow tools for content c
 ---
 
 
-This is a living collection. Some tools are mine, most are things I've found and vouch for. If something's here, I've used it or someone I trust has.
+Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the four things a submission needs.
+
+✅ = tested: the maintainer has used it in real work. No mark means that hasn't been confirmed, not that something is wrong with the tool. Rows credited to [@conorbronsdon](https://github.com/conorbronsdon) are the maintainer's own projects.
+
+A listing isn't a security review. Skills and MCP servers can run code and act on your accounts, so check the source and the permissions before you install one.
 
 ## Skills
 
@@ -26,7 +30,7 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 
 | Skill | What it does | Author |
 |-------|-------------|--------|
-| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Audit & rewrite content to remove AI writing patterns — 74 pattern categories + a 112-entry replacement table. Rewrite / detect / edit-in-place modes, optional voice profiles (casual/professional/technical/warm/blunt), and a zero-dependency detector engine. Installs as a Claude Code / Cowork plugin or a standalone skill. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Audit & rewrite content to remove AI writing patterns — 78 pattern categories + a 116-entry replacement table. Rewrite / detect / edit-in-place modes, optional voice profiles (casual/professional/technical/warm/blunt), and a zero-dependency detector engine. Installs as a Claude Code / Cowork plugin or a standalone skill. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill) | Add a reproducible demo GIF to any repo's README in one prompt. Picks the method (vhs for terminals, Playwright for web apps), writes a committed recording script so the GIF regenerates instead of going stale, optimizes under 8 MB, and embeds it with real alt text. Works in Claude Code and any agentskills.io agent. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [grokkable-output](https://github.com/conorbronsdon/grokkable-output) | Make agent replies parseable in one pass — the first sentence answers the question, detail layers underneath so you can stop reading anywhere. Bans arrow-chain causality, fake structure, and numbers that don't trace to evidence. Ships real unedited before/after outputs. Works in Claude Code and any agentskills.io agent. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [write-like-me](https://github.com/conorbronsdon/write-like-me) | Build a voice profile from your own writing, then draft and check text against it so your agent sounds like you. Every rule in the profile must cite a measurement of your samples, a verbatim quote, your own edits, or your answer to a question. Companion to avoid-ai-writing. | [@conorbronsdon](https://github.com/conorbronsdon) |
@@ -42,6 +46,7 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 | [recover](https://github.com/conorbronsdon/agent-workspace) | Scan for orphaned worktrees and stale branches after crashes. Read-only by default, cleanup requires approval. Part of agent-workspace. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder) | Build agent skills that don't rot. Generates skills from plain-language descriptions with the design decisions most generators skip (invocation control, arguments, context budget), validates them with a bundled checker, and pins its spec knowledge to a CI-watched snapshot. New/review/migrate modes. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [ssot-check](https://github.com/conorbronsdon/ssot-check) | Single-source-of-truth drift auditor, now tool-backed: deterministic stdlib CLI + skill wrapper + pre-commit hook + GitHub Action. Finds facts hand-copied across docs, builds a manifest of canonical locations, and flags every copy that drifted. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [backlink-ledger](https://github.com/conorbronsdon/backlink-ledger) | Track the links you were promised and check whether they went up. A single-file Python CLI (standard library only) that keeps a promised / live / lost ledger, fetches each page to verify the link and its rel, flags overdue promises, and records one dated backlink count per source. Built for a small publisher: a podcast, newsletter or blog. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [repo-audit](https://github.com/conorbronsdon/repo-audit) | Audit a repo against its own code, or get it ready to open-source. For every claim that something is prevented, blocked, or guaranteed, it finds the mechanism and grades it Enforced, Advisory, or Guidance — a warning that prints but does not block is not enforcement. Reads source, tests, hooks and CI before the README; every finding cites file:line and what it could not verify. Six checklist packs, five README templates, optional modules. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-memory-kit](https://github.com/conorbronsdon/agent-memory-kit) | The curation loop for agent memory — capture, recall, and a read-only curator that finds rot and contradictions before your agent is confidently wrong. Plain markdown and JSON, five slash commands, human-reviewed diffs. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-skills](https://github.com/conorbronsdon/agent-skills) | Production-tested skills for Claude Code, Codex, Cursor, and OpenCode — session management, multi-session reconciliation, worktree recovery, PR review, and skill scaffolding. The consolidated successor to claude-code-skills. | [@conorbronsdon](https://github.com/conorbronsdon) |
@@ -51,7 +56,8 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 
 | Skill | What it does | Author |
 |-------|-------------|--------|
-| [code-review](https://github.com/conorbronsdon/agent-skills/tree/main/code-review) | Multi-agent PR review — orchestrates Copilot + parallel subagents (adversarial, operational, reference-comparison) sized to PR risk. Catches architectural P0s that single-pass review misses. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [code-review](https://github.com/conorbronsdon/agent-skills/tree/main/code-review) | Risk-tiered PR review. Sets a tier from what the PR changes, sends the exact head commit to an independent reviewer from a different model family, and verifies every finding against the files before fixing it. Each review leaves a receipt bound to the commit it saw. Copilot and parallel subagent lenses (adversarial, operational, reference-comparison) run alongside. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [merge-evidence](https://github.com/conorbronsdon/merge-evidence) | Run your checks on one exact commit and keep a receipt that says so. A single-file local CI launcher (standard library only) that refuses a dirty or mismatched checkout, runs each step, and writes a receipt with the head commit, every command, each log's hash and whether the checkout changed. For teams whose agents open more PRs than hosted CI can afford. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [eval-integrity](https://github.com/conorbronsdon/eval-integrity) | Audit an LLM benchmark repo for credibility practices — 36 scoreable sub-checks across seven dimensions, a JSON result schema for CI, and three audit fixtures. Answers: would your published numbers survive an adversarial reviewer? | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [readme-audit](https://github.com/nnennandukwe/skills/tree/main/skills/readme-audit) | Audit a README against what the software actually does. Reads the CLI help, schemas, and parity tests first, then reports P1/P2/P3 findings with the evidence checked and the sources it couldn't verify. Fails a README that claims enforcement without naming the mechanism doing it. Read-only unless you ask for a rewrite. Part of [nnennandukwe/skills](https://github.com/nnennandukwe/skills). | [@nnennandukwe](https://github.com/nnennandukwe) |
 | [software-build-plan](https://github.com/nnennandukwe/skills/tree/main/skills/software-build-plan) | Turn one ticket into an implementation-ready plan — contracts, file seams, commit sequence, test plan — before any code is written. Read-only by default. Its pre-PR gate runs `code-review` against a pinned fixed point, reproduces and resolves every finding, and reruns until nothing actionable remains. Part of [nnennandukwe/skills](https://github.com/nnennandukwe/skills). | [@nnennandukwe](https://github.com/nnennandukwe) |
@@ -111,13 +117,13 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 - **LinkedIn** — the most restrictive of the major platforms. Publishing runs through the Community Management API, which needs a registered company, a verified Page, and a two-tier app review. There is no quick path for individual developers.
 - **Bluesky** — the exception. App passwords, no review, no paid tier, open protocol. If you want one platform automated this week, it's this one.
 
-**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It stays out of the table above because nobody here has run it against a live instance, and the bar for this list is having used a thing. Treat it as a lead, not a recommendation.
+**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It isn't in the table above yet, and nobody here has run it against a live instance.
 
 **On finding the Bluesky one.** Searching GitHub for a Bluesky MCP returns a dozen-plus results, and sorting by stars is actively misleading here — the most-starred was last touched in April 2025. `atproto-mcp` sits at single-digit stars and is the only one that's actually maintained, published to npm, and annotated properly. Worth remembering when a category looks abandoned: it may just be badly sorted.
 
 ## Creative Production
 
-Tools used in real visual, video, and audio-production workflows. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
+Tools for visual, video, and audio production. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
 
 | Tool | What it does | Author |
 |------|-------------|--------|
@@ -170,18 +176,18 @@ See Anthropic's [MCP documentation](https://modelcontextprotocol.io/) for setup 
 
 ## Contributing
 
-This is a curated list, not a dump. If you've built or found a tool that's genuinely useful for content creators, knowledge workers, or anyone who ships ideas for a living:
+Built or found a tool that helps content creators, knowledge workers, or anyone who ships ideas for a living? Send it in:
 
-1. Open an issue describing the tool and why it's worth including
-2. Or submit a PR adding it to the right section
+1. [Fill in the suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml)
+2. Or open a PR that adds one row to the right section
 
-Quality bar: you've actually used it, not just bookmarked it.
+A submission needs a working link, a clear fit with one section, a plain one-line description, and a note on your connection to the tool. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About
 
 Maintained by [Conor Bronsdon](https://github.com/conorbronsdon). I host the [Chain of Thought](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=ai-tools-for-creators) podcast covering AI infrastructure, developer tools, and how practitioners actually use this stuff. Many of these tools were built or discovered through conversations with guests on the show.
 
-New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a curated path from "what is AI?" to building your own workflows.
+New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a staged path from "what is AI?" to building your own workflows.
 
 If you want to go deeper on any of these topics, the podcast is a good place to start.
 
