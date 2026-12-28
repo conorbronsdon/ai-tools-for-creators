@@ -2,7 +2,7 @@
 
 usage: python scripts/check_list.py [--base REF]
 
-Every entry's format is checked. With --base, the links on README lines added
+It checks table rows and linked bullets, not the wording. With --base, the links on README lines added
 since REF are fetched too. Only a 404 or 410 fails, because many sites block
 automated requests; any other problem prints a warning. Standard library only.
 """
@@ -14,10 +14,15 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-LINK = r"\[([^\]]+)\]\(https://[^\s)]+\)"
+MAX_LINKS = 100  # keeps the slowest case, every site timing out, near a minute
+
+# Allows one level of parentheses inside a URL, as in https://example.com/a_(b)
+REST = r"(?:[^\s()<>|\"]|\([^\s()]*\))+"
+LINK = rf"\[([^\]]+)\]\(https://{REST}\)"
 ROW_NAME = re.compile(rf"{LINK}( ✅)?")
 BULLET = re.compile(rf"- \*\*{LINK}\*\*( ✅)? — \S.*")
-URL = re.compile(r"https?://[^\s)>\"]+")
+ANY_BULLET = re.compile(r"\s*[-*+] (\*\*)?\[[^\]]+\]\(https?:")
+URL = re.compile(rf"https?://{REST}")
 
 
 def cells(line):
@@ -25,18 +30,28 @@ def cells(line):
     return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
 
 
+def is_separator(line, columns):
+    row = cells(line)
+    return len(row) == columns and all(re.fullmatch(r":?-+:?", c) for c in row)
+
+
 def check_format(text):
-    errors, seen, columns, section = [], {}, None, ""
-    for number, line in enumerate(text.splitlines(), 1):
-        if line.startswith("#"):
-            section = line
-        name = None
+    errors, seen, columns, path = [], {}, None, ("", "")
+    lines = text.splitlines()
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            path = (line, "")
+        elif line.startswith("### "):
+            path = (path[0], line)
+        name = key = None
         if line.startswith("|"):
             row = cells(line)
             if columns is None:
                 columns = len(row)
+                if number == len(lines) or not is_separator(lines[number], columns):
+                    errors.append(f"line {number}: the table needs a |---| line under its header")
                 continue
-            if all(re.fullmatch(r":?-+:?", c) for c in row):
+            if is_separator(line, columns):
                 continue
             match = ROW_NAME.fullmatch(row[0]) if row else None
             if not match:
@@ -47,16 +62,19 @@ def check_format(text):
                 errors.append(f"line {number}: a column is empty")
             else:
                 name = match[1]
+                key = name.lower()  # a tool is listed once in the whole file
+        elif columns is not None and "|" in line:
+            errors.append(f"line {number}: start and end the table row with |")
         else:
             columns = None
-            if line.startswith("- **["):
+            if ANY_BULLET.match(line):
                 match = BULLET.fullmatch(line)
                 if match:
                     name = match[1]
+                    key = (path, name.lower())  # a resource can serve two stages
                 else:
                     errors.append(f"line {number}: use - **[Title](https://link)** — Author")
         if name:
-            key = (section, name.lower())
             if key in seen:
                 errors.append(f"line {number}: {name} is already on line {seen[key]}")
             seen.setdefault(key, number)
@@ -74,9 +92,9 @@ def added_urls(base):
 
 def fetch(url):
     """Return (url, HTTP status or a short reason)."""
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link check)"})
     try:
-        with urllib.request.urlopen(request, timeout=15) as response:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link check)"})
+        with urllib.request.urlopen(request, timeout=10) as response:
             return url, response.status
     except urllib.error.HTTPError as error:
         return url, error.code
@@ -93,8 +111,11 @@ def main():
     with open("README.md", encoding="utf-8") as readme:
         errors = check_format(readme.read())
     if args.base:
-        with ThreadPoolExecutor(8) as pool:
-            for url, status in pool.map(fetch, added_urls(args.base)):
+        urls = added_urls(args.base)
+        if len(urls) > MAX_LINKS:
+            print(f"warning: checked only the first {MAX_LINKS} of {len(urls)} added links")
+        with ThreadPoolExecutor(16) as pool:
+            for url, status in pool.map(fetch, urls[:MAX_LINKS]):
                 if status in (404, 410):
                     errors.append(f"{url} returned {status}")
                 elif status != 200:
