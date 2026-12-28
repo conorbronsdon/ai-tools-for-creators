@@ -1,0 +1,49 @@
+name: Suggest a tool
+description: Suggest a skill, MCP server or tool for the list. Makers are welcome to submit their own.
+title: "Tool: "
+body:
+  - type: markdown
+    attributes:
+      value: One tool per issue, please. The listing rules are in [CONTRIBUTING.md](https://github.com/conorbronsdon/ai-tools-for-creators/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: link
+    attributes:
+      label: Name and link
+      description: Link to the tool itself, or to its source repo if it has one. No affiliate or referral links.
+      placeholder: example-tool, https://github.com/someone/example-tool
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where in the README does it fit?
+      options:
+        - "Skills: Writing & Content"
+        - "Skills: Productivity & Workflow"
+        - "Skills: Development & Code Review"
+        - "Skills: Research & Booking"
+        - "MCP Servers: Content & Publishing"
+        - "MCP Servers: Productivity & Workspace"
+        - "MCP Servers: Social & Distribution"
+        - "Creative Production"
+        - "Benchmarks & Evaluation"
+        - "Web Apps"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-line description
+      description: Say plainly what it does. If it needs a paid plan, say that too.
+      placeholder: Cuts silences from a podcast recording and exports an MP3. Free for files under 10 minutes.
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Your connection to it
+      description: For example "I built it", "I work there", "I was asked to submit it" or "none". A connection doesn't count against a tool.
+    validations:
+      required: true

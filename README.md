@@ -2,7 +2,7 @@
 
 # AI Tools for Creators
 
-A curated collection of AI skills, MCP servers, and workflow tools for content creators.
+A community list of AI skills, MCP servers, and workflow tools for content creators.
 
 [![GitHub stars](https://img.shields.io/github/stars/conorbronsdon/ai-tools-for-creators?style=social&cacheSeconds=3600)](https://github.com/conorbronsdon/ai-tools-for-creators/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -14,7 +14,11 @@ A curated collection of AI skills, MCP servers, and workflow tools for content c
 ---
 
 
-This is a living collection. Some tools are mine, most are things I've found and vouch for. If something's here, I've used it or someone I trust has.
+Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the four things a submission needs.
+
+✅ = tested: the maintainer has used it in real work. No mark means that hasn't been confirmed, not that something is wrong with the tool. Rows credited to [@conorbronsdon](https://github.com/conorbronsdon) are the maintainer's own projects.
+
+A listing isn't a security review. Skills and MCP servers can run code and act on your accounts, so check the source and the permissions before you install one.
 
 ## Skills
 
@@ -112,13 +116,13 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 - **LinkedIn** — the most restrictive of the major platforms. Publishing runs through the Community Management API, which needs a registered company, a verified Page, and a two-tier app review. There is no quick path for individual developers.
 - **Bluesky** — the exception. App passwords, no review, no paid tier, open protocol. If you want one platform automated this week, it's this one.
 
-**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It stays out of the table above because nobody here has run it against a live instance, and the bar for this list is having used a thing. Treat it as a lead, not a recommendation.
+**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It isn't in the table above yet, and nobody here has run it against a live instance.
 
 **On finding the Bluesky one.** Searching GitHub for a Bluesky MCP returns a dozen-plus results, and sorting by stars is actively misleading here — the most-starred was last touched in April 2025. `atproto-mcp` sits at single-digit stars and is the only one that's actually maintained, published to npm, and annotated properly. Worth remembering when a category looks abandoned: it may just be badly sorted.
 
 ## Creative Production
 
-Tools used in real visual, video, and audio-production workflows. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
+Tools for visual, video, and audio production. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
 
 | Tool | What it does | Author |
 |------|-------------|--------|
@@ -171,18 +175,18 @@ See Anthropic's [MCP documentation](https://modelcontextprotocol.io/) for setup 
 
 ## Contributing
 
-This is a curated list, not a dump. If you've built or found a tool that's genuinely useful for content creators, knowledge workers, or anyone who ships ideas for a living:
+Built or found a tool that helps content creators, knowledge workers, or anyone who ships ideas for a living? Send it in:
 
-1. Open an issue describing the tool and why it's worth including
-2. Or submit a PR adding it to the right section
+1. [Fill in the suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml)
+2. Or open a PR that adds one row to the right section
 
-Quality bar: you've actually used it, not just bookmarked it.
+A submission needs a working link, a clear fit with one section, a plain one-line description, and a note on your connection to the tool. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About
 
 Maintained by [Conor Bronsdon](https://github.com/conorbronsdon). I host the [Chain of Thought](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=ai-tools-for-creators) podcast covering AI infrastructure, developer tools, and how practitioners actually use this stuff. Many of these tools were built or discovered through conversations with guests on the show.
 
-New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a curated path from "what is AI?" to building your own workflows.
+New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a staged path from "what is AI?" to building your own workflows.
 
 If you want to go deeper on any of these topics, the podcast is a good place to start.
 
