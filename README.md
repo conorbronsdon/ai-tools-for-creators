@@ -156,6 +156,7 @@ Standalone tools that run in the browser. No agent, no install.
 | [Kunavo ChatGPT Export to Markdown](https://kunavo.com/tools/chatgpt-export-to-markdown) | Turn a ChatGPT data export into Markdown, keeping only the version of a conversation you choose. Free. | [Kunavo](https://kunavo.com) |
 | [xdeCocoon](https://xdecocoon.com/en/) | Find X Articles that are gaining bookmarks, with AI summaries in English or Chinese and links to the originals. Free to browse. | [@AprogrammingEnthusiast](https://github.com/AprogrammingEnthusiast) |
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
+| [AIVideoCall.org](https://aivideocall.org/) | Live 1-on-1 browser AI video and voice calls (including English speaking tutor and mock interview practice) with camera off by default, daily 30s free voice trial, and zero subscriptions. | [@tengbot](https://github.com/tengbot) |
 
 ## How to Use These
 
