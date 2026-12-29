@@ -156,6 +156,7 @@ Standalone tools that run in the browser. No agent, no install.
 | [Kunavo ChatGPT Export to Markdown](https://kunavo.com/tools/chatgpt-export-to-markdown) | Turn a ChatGPT data export into Markdown, keeping only the version of a conversation you choose. Free. | [Kunavo](https://kunavo.com) |
 | [xdeCocoon](https://xdecocoon.com/en/) | Find X Articles that are gaining bookmarks, with AI summaries in English or Chinese and links to the originals. Free to browse. | [@AprogrammingEnthusiast](https://github.com/AprogrammingEnthusiast) |
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
+| [Music to Video AI](https://musictovideo.im/) | Turn any MP3, WAV, Suno, or Udio track into a beat-synced music video in the browser — free spectrum visualizer with instant export, no login or card required, plus optional AI cinema MV scenes. | [@tengbot](https://github.com/tengbot) |
 
 ## How to Use These
 
