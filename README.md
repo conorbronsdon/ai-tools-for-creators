@@ -94,7 +94,7 @@ MCP servers give AI agents access to real tools and data.
 |--------|-------------|--------|
 | [gws-mcp-server](https://github.com/conorbronsdon/gws-mcp-server) | Google Workspace access — 67 curated tools across Gmail, Calendar, Drive, Sheets, Docs, Slides, Tasks, and Contacts (61 enabled by default). Built on the official `gws` CLI. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | ✅ [Omnigraph](https://github.com/ModernRelay/omnigraph) | Open-source graph database that gives your agents a shared, searchable memory, with a branch to review before changes go in. Includes an MCP server and an agent skill. Modern Relay, which makes it, sponsors the maintainer's podcast. | [@ModernRelay](https://github.com/ModernRelay) |
-| [tendmemory](https://github.com/conorbronsdon/tendmemory) | Agent memory that rereads its sources. Each memory is saved with where it came from. When your agent looks one up, the tool reads that place again and says whether it has changed since. Memories it can't check stop loading after a review date. Runs on your computer with plain files and Git, from the command line or as an MCP server. Early alpha that installs from GitHub. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [tendmemory](https://github.com/conorbronsdon/tendmemory) | Agent memory that rereads its sources. Each memory is saved with where it came from. When your agent looks one up, the tool reads that place again and says whether it has changed since. Every memory has a review date and stops loading after it unless it is renewed. Runs on your computer with plain files and Git, from the command line or as an MCP server. Early alpha that installs from GitHub. | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ### Social & Distribution
 
