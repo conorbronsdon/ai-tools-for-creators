@@ -2,8 +2,8 @@ name: Star check
 
 # A tool submission needs a star on this repo from the person who sends it.
 # This workflow never checks out or runs code from a pull request. It only
-# reads the submission through the API, then sets a label, a comment and a
-# commit status.
+# reads the submission through the API, then sets a label and a comment.
+# It flags submissions for the maintainer. It doesn't block a merge.
 
 on:
   issues:
@@ -22,7 +22,10 @@ permissions:
   contents: read
   issues: write
   pull-requests: write
-  statuses: write
+
+# One run at a time per submission. Each run reads the current state.
+concurrency:
+  group: star-check-${{ github.event.issue.number || github.event.pull_request.number || inputs.number || github.event.sender.login }}
 
 jobs:
   star:
@@ -50,21 +53,19 @@ jobs:
             [[ "$logins" == *$'\n'"${1,,}"$'\n'* ]]
           }
 
-          set_status() { # PR number, state, description
-            local sha
-            sha=$(gh api "repos/$REPO/pulls/$1" --jq .head.sha)
-            gh api "repos/$REPO/statuses/$sha" -f state="$2" -f context="Star check" \
-              -f description="$3" -f target_url="https://github.com/$REPO" >/dev/null
-          }
-
           adds_a_tool() { # number, is it a PR
             local count
             if [ "$2" = true ]; then
-              # More table rows added to README.md than removed.
+              # Tools in added README.md rows that no removed row already had.
+              # An edited or moved row keeps its name or its link.
               count=$(gh api --paginate "repos/$REPO/pulls/$1/files?per_page=100" --jq '
+                def tools($sign): map(select(startswith($sign)) | .[1:]
+                  | select(test("^\\s*\\|"))
+                  | capture("\\[(?<name>[^\\]]+)\\]\\((?<link>[^)]+)\\)")?);
                 .[] | select(.filename == "README.md") | (.patch // "") | split("\n")
-                | (map(select(test("^\\+\\| .*\\]\\("))) | length)
-                - (map(select(test("^-\\| .*\\]\\("))) | length)') || exit 1
+                | tools("-") as $old
+                | tools("+") | map(select(. as $new
+                    | $old | any(.name == $new.name or .link == $new.link) | not)) | length') || exit 1
               [ "${count:-0}" -gt 0 ]
             else
               count=$(gh api "repos/$REPO/issues/$1" --jq '
@@ -75,12 +76,10 @@ jobs:
             fi
           }
 
-          pass() { # number, is it a PR, has the label
-            if [ "$3" = true ]; then
+          clear_label() { # number, has the label
+            if [ "$2" = true ]; then
               gh api -X DELETE "repos/$REPO/issues/$1/labels/$LABEL" >/dev/null
             fi
-            if [ "$2" = true ]; then set_status "$1" success "Starred, thank you"; fi
-            echo "#$1: starred"
           }
 
           check() {
@@ -94,18 +93,20 @@ jobs:
             case "$role" in OWNER|MEMBER|COLLABORATOR) echo "#$1: maintainer, skipped"; return ;; esac
             if [ "$type" = Bot ]; then echo "#$1: bot account, skipped"; return; fi
             if [[ "$created" < "$SINCE" ]]; then echo "#$1: older than the rule, skipped"; return; fi
-            if [ "$labeled" = false ] && ! adds_a_tool "$1" "$is_pr"; then
-              echo "#$1: not a tool submission, skipped"; return
+            # A PR can gain or lose its new tool with each push, so look every time.
+            if [ "$is_pr" = true ] || [ "$labeled" = false ]; then
+              if ! adds_a_tool "$1" "$is_pr"; then
+                clear_label "$1" "$labeled"; echo "#$1: not a tool submission, skipped"; return
+              fi
             fi
 
-            if has_star "$author"; then pass "$1" "$is_pr" "$labeled"; return; fi
+            if has_star "$author"; then clear_label "$1" "$labeled"; echo "#$1: starred"; return; fi
 
-            if [ "$is_pr" = true ]; then set_status "$1" failure "Please star the repo to submit a tool"; fi
             if [ "$labeled" = false ]; then
               gh api "repos/$REPO/issues/$1/labels" -f "labels[]=$LABEL" >/dev/null
               gh api "repos/$REPO/issues/$1/comments" -f body="Thanks for the submission. We ask everyone who submits a tool to [star this repo](https://github.com/$REPO) first, and I can't see a star from your account yet. Once you add one, the \`$LABEL\` label comes off by itself and we'll review the tool. If you have starred it and the label is still here after a few minutes, say so in a comment." >/dev/null
               # They may have starred while this was running.
-              if has_star "$author"; then pass "$1" "$is_pr" true; return; fi
+              if has_star "$author"; then clear_label "$1" true; echo "#$1: starred"; return; fi
             fi
             echo "#$1: needs a star"
           }
