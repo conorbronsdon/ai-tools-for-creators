@@ -8,6 +8,7 @@ Suggestions are welcome from anyone, including the people who make the tool.
 2. **A clear fit with one section of the README.** Go by what the tool is mainly for, not a side feature.
 3. **A plain one-line description** of what it does. If it needs a paid plan, say so.
 4. **Your connection to it.** "I built it", "I work there" and "none" are all fine answers. We ask so whoever reviews it knows who is recommending it.
+5. **A star on this repo** from the account that submits it. A check looks for it and adds a `needs-star` label if it's missing. The label comes off by itself once you star. Fixes and other changes don't need one.
 
 You don't need to prove that you've used it, and it doesn't need to be popular or open source.
 
@@ -24,7 +25,7 @@ A listing can be edited for length, moved to a better section, or removed if its
 
 ## How to submit
 
-**Open an issue.** The [tool suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) asks for the four things above. One tool per issue.
+**Open an issue.** The [tool suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) asks for the first four. One tool per issue.
 
 **Or open a PR.** Add one row at the end of the right table in `README.md`:
 

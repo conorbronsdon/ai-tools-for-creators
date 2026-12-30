@@ -5,7 +5,7 @@ labels: ["question", "submission"]
 body:
   - type: markdown
     attributes:
-      value: One tool per issue, please. The listing rules are in [CONTRIBUTING.md](https://github.com/conorbronsdon/ai-tools-for-creators/blob/main/CONTRIBUTING.md).
+      value: One tool per issue, please. Star this repo before you submit, because a check looks for it. The listing rules are in [CONTRIBUTING.md](https://github.com/conorbronsdon/ai-tools-for-creators/blob/main/CONTRIBUTING.md).
   - type: input
     id: link
     attributes:

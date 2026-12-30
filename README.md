@@ -14,7 +14,7 @@ A community list of AI skills, MCP servers, and workflow tools for content creat
 ---
 
 
-Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the four things a submission needs.
+Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the five things a submission needs.
 
 ✅ = tested: the maintainer has used it in real work. No mark means that hasn't been confirmed, not that something is wrong with the tool. Rows credited to [@conorbronsdon](https://github.com/conorbronsdon) are the maintainer's own projects.
 
@@ -197,7 +197,7 @@ Built or found a tool that helps content creators, knowledge workers, or anyone 
 1. [Fill in the suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml)
 2. Or open a PR that adds one row to the right section
 
-A submission needs a working link, a clear fit with one section, a plain one-line description, and a note on your connection to the tool. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
+A submission needs a working link, a clear fit with one section, a plain one-line description, a note on your connection to the tool, and a star on this repo. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About
 
