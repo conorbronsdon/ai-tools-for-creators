@@ -7,7 +7,7 @@ name: Star check
 
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, labeled]
   pull_request_target:
     types: [opened, reopened, synchronize]
   watch:
@@ -29,6 +29,8 @@ concurrency:
 
 jobs:
   star:
+    # Of the labels, only "submission" matters.
+    if: github.event.action != 'labeled' || github.event.label.name == 'submission'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -97,11 +99,9 @@ jobs:
             if [ "$role" = OWNER ]; then echo "#$1: maintainer, skipped"; return; fi
             if [ "$type" = Bot ]; then echo "#$1: bot account, skipped"; return; fi
             if [[ "$created" < "$SINCE" ]]; then echo "#$1: older than the rule, skipped"; return; fi
-            # A PR can gain or lose its new tool with each push, so look every time.
-            if [ "$is_pr" = true ] || [ "$labeled" = false ]; then
-              if ! adds_a_tool "$1" "$is_pr"; then
-                clear_label "$1" "$labeled"; echo "#$1: not a tool submission, skipped"; return
-              fi
+            # An edit or a push can turn it into a submission or back, so look every time.
+            if ! adds_a_tool "$1" "$is_pr"; then
+              clear_label "$1" "$labeled"; echo "#$1: not a tool submission, skipped"; return
             fi
 
             if has_star "$author"; then clear_label "$1" "$labeled"; echo "#$1: starred"; return; fi
