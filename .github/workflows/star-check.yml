@@ -61,12 +61,12 @@ jobs:
               count=$(gh api --paginate "repos/$REPO/pulls/$1/files?per_page=100" --jq '
                 def tools($sign): map(select(startswith($sign)) | .[1:]
                   | select(test("^\\s*\\|"))
-                  | capture("\\[(?<name>[^\\]]+)\\]\\((?<link>[^)]+)\\)")?);
+                  | capture("\\[(?<name>[^\\]]+)\\](\\((?<link>[^)]+)\\)|\\[[^\\]]*\\])")?);
                 .[] | select(.filename == "README.md")
                 | (.patch // error("GitHub sent no diff for README.md, check this PR by hand")) | split("\n")
                 | tools("-") as $old
                 | tools("+") | map(select(. as $new
-                    | $old | any(.name == $new.name or .link == $new.link) | not)) | length') || exit 1
+                    | $old | any(.name == $new.name or (.link != null and .link == $new.link)) | not)) | length') || exit 1
               [ "${count:-0}" -gt 0 ]
             else
               count=$(gh api "repos/$REPO/issues/$1" --jq '
@@ -78,8 +78,11 @@ jobs:
           }
 
           clear_label() { # number, has the label
+            local out
             if [ "$2" = true ]; then
-              gh api -X DELETE "repos/$REPO/issues/$1/labels/$LABEL" >/dev/null
+              # Another run may have removed it already.
+              out=$(gh api -X DELETE "repos/$REPO/issues/$1/labels/$LABEL" 2>&1) ||
+                [[ "$out" == *"HTTP 404"* ]] || { echo "$out"; exit 1; }
             fi
           }
 
@@ -91,7 +94,7 @@ jobs:
             IFS=$'\t' read -r author type role is_pr labeled created <<<"$info"
             [ -n "$created" ] || { echo "#$1: could not read it"; exit 1; }
 
-            case "$role" in OWNER|MEMBER|COLLABORATOR) echo "#$1: maintainer, skipped"; return ;; esac
+            if [ "$role" = OWNER ]; then echo "#$1: maintainer, skipped"; return; fi
             if [ "$type" = Bot ]; then echo "#$1: bot account, skipped"; return; fi
             if [[ "$created" < "$SINCE" ]]; then echo "#$1: older than the rule, skipped"; return; fi
             # A PR can gain or lose its new tool with each push, so look every time.
