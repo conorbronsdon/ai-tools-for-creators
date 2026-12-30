@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/social-preview.png" alt="AI Tools for Creators, with the last word made of colored pencils" width="800">
+
 # AI Tools for Creators
 
 A community list of AI skills, MCP servers, and workflow tools for content creators.
