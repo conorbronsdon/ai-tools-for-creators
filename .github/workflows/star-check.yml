@@ -62,7 +62,8 @@ jobs:
                 def tools($sign): map(select(startswith($sign)) | .[1:]
                   | select(test("^\\s*\\|"))
                   | capture("\\[(?<name>[^\\]]+)\\]\\((?<link>[^)]+)\\)")?);
-                .[] | select(.filename == "README.md") | (.patch // "") | split("\n")
+                .[] | select(.filename == "README.md")
+                | (.patch // error("GitHub sent no diff for README.md, check this PR by hand")) | split("\n")
                 | tools("-") as $old
                 | tools("+") | map(select(. as $new
                     | $old | any(.name == $new.name or .link == $new.link) | not)) | length') || exit 1
@@ -70,7 +71,7 @@ jobs:
             else
               count=$(gh api "repos/$REPO/issues/$1" --jq '
                 [(.labels | any(.name == "submission")),
-                 (.title | test("^\\s*(tool|add)\\b"; "i")),
+                 (.title | test("^\\s*tool\\b[^:]*:"; "i")),
                  ((.body // "") | contains("Your connection to it"))] | any') || exit 1
               [ "$count" = true ]
             fi
@@ -103,8 +104,9 @@ jobs:
             if has_star "$author"; then clear_label "$1" "$labeled"; echo "#$1: starred"; return; fi
 
             if [ "$labeled" = false ]; then
-              gh api "repos/$REPO/issues/$1/labels" -f "labels[]=$LABEL" >/dev/null
+              # Comment first: if it fails, a rerun still finds no label and tries again.
               gh api "repos/$REPO/issues/$1/comments" -f body="Thanks for the submission. We ask everyone who submits a tool to [star this repo](https://github.com/$REPO) first, and I can't see a star from your account yet. Once you add one, the \`$LABEL\` label comes off by itself and we'll review the tool. If you have starred it and the label is still here after a few minutes, say so in a comment." >/dev/null
+              gh api "repos/$REPO/issues/$1/labels" -f "labels[]=$LABEL" >/dev/null
               # They may have starred while this was running.
               if has_star "$author"; then clear_label "$1" true; echo "#$1: starred"; return; fi
             fi
