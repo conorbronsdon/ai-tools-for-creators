@@ -184,13 +184,31 @@ Skills in the agentskills.io format work with Cursor, Windsurf, Cline, OpenHands
 
 ### MCP Servers
 
-Each MCP server has its own install instructions. Generally:
+How you add a server depends on how it's published, so start with its README. Most work one of three ways. The commands below are for Claude Code; other apps take the same address or command in their own settings.
 
-1. Clone the repo
-2. `npm install && npm run build`
-3. Add the server to your Claude Code or Claude Desktop config
+**Hosted.** The server runs on the maker's side, so there is nothing to install. You add its web address, and some ask you to sign in or need an account. For example, chain-of-thought-podcast-mcp needs no login:
 
-See Anthropic's [MCP documentation](https://modelcontextprotocol.io/) for setup details.
+```bash
+claude mcp add --transport http chain-of-thought https://mcp.chainofthought.show/mcp
+```
+
+**Runs with `npx`.** The server is published on npm. `npx` downloads it and runs it on your computer, so you need [Node.js](https://nodejs.org) but no copy of the repo. For example, atproto-mcp reads public Bluesky data with no setup:
+
+```bash
+claude mcp add atproto -- npx -y atproto-mcp
+```
+
+**Clone and build.** The server isn't on npm, so you build it yourself and point your app at the result. For example, yt-analytics-mcp (its README also covers the Google sign-in it needs):
+
+```bash
+git clone https://github.com/conorbronsdon/yt-analytics-mcp.git
+cd yt-analytics-mcp
+npm ci
+npm run build
+claude mcp add yt-analytics -- node "$PWD/dist/index.js"
+```
+
+Run `claude mcp list` to check that a server connects, and `/mcp` inside Claude Code to sign in to one that asks. Some servers come with an app or use another installer, so follow the README when it differs. The [Claude Code MCP guide](https://code.claude.com/docs/en/mcp) covers the other options.
 
 ## Contributing
 
