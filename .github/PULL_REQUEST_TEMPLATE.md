@@ -1,4 +1,4 @@
-<!-- Adding a tool? Fill in these four lines. For any other change, delete them and say what you changed and why. -->
+<!-- Adding a tool? Star this repo first (a check looks for it), then fill in these four lines. For any other change, delete them and say what you changed and why. -->
 
 - **Name and link:**
 - **Section:**

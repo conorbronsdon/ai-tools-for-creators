@@ -1,0 +1,124 @@
+name: Star check
+
+# A tool submission needs a star on this repo from the person who sends it.
+# This workflow never checks out or runs code from a pull request. It only
+# reads the submission through the API, then sets a label and a comment.
+# It flags submissions for the maintainer. It doesn't block a merge.
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+  watch:
+    types: [started] # someone starred the repo
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Issue or PR number to check again
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+# One run at a time per submission. Each run reads the current state.
+concurrency:
+  group: star-check-${{ github.event.issue.number || github.event.pull_request.number || inputs.number || github.event.sender.login }}
+
+jobs:
+  star:
+    # Of the labels, only "submission" matters.
+    if: github.event.label == null || github.event.label.name == 'submission'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check for a star
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || inputs.number }}
+          STARRED_BY: ${{ github.event.sender.login }}
+          # Submissions opened before this rule existed don't need a star.
+          SINCE: "2026-12-30T17:47:20Z"
+        run: |
+          set -euo pipefail
+          LABEL=needs-star
+
+          has_star() {
+            local logins
+            logins=$(gh api --paginate "repos/$REPO/stargazers?per_page=100" --jq '.[].login') || exit 1
+            logins=$'\n'"${logins,,}"$'\n'
+            [[ "$logins" == *$'\n'"${1,,}"$'\n'* ]]
+          }
+
+          adds_a_tool() { # number, is it a PR
+            local count
+            if [ "$2" = true ]; then
+              # Tools in the first column of added README.md rows that no removed row already had.
+              # An edited or moved row keeps its name or its link.
+              count=$(gh api --paginate "repos/$REPO/pulls/$1/files?per_page=100" --jq '
+                def tools($sign): map(select(startswith($sign)) | .[1:]
+                  | capture("^\\s*\\|[^|]*?\\[(?<name>[^\\]]+)\\](\\((?<link>[^)]+)\\)|\\[[^\\]]*\\])")?);
+                .[] | select(.filename == "README.md")
+                | (.patch // error("GitHub sent no diff for README.md, check this PR by hand")) | split("\n")
+                | tools("-") as $old
+                | tools("+") | map(select(. as $new
+                    | $old | any(.name == $new.name or (.link != null and .link == $new.link)) | not)) | length') || exit 1
+              [ "${count:-0}" -gt 0 ]
+            else
+              count=$(gh api "repos/$REPO/issues/$1" --jq '
+                [(.labels | any(.name == "submission")),
+                 (.title | test("^\\s*tool\\b[^:]*:"; "i")),
+                 ((.body // "") | contains("Your connection to it"))] | any') || exit 1
+              [ "$count" = true ]
+            fi
+          }
+
+          clear_label() { # number, has the label
+            local out
+            if [ "$2" = true ]; then
+              # Another run may have removed it already.
+              out=$(gh api -X DELETE "repos/$REPO/issues/$1/labels/$LABEL" 2>&1) ||
+                [[ "$out" == *"HTTP 404"* ]] || { echo "$out"; exit 1; }
+            fi
+          }
+
+          check() {
+            local info author type role is_pr labeled created
+            info=$(gh api "repos/$REPO/issues/$1" --jq '
+              [.user.login, .user.type, .author_association, (has("pull_request")),
+               (.labels | any(.name == "needs-star")), .created_at] | @tsv')
+            IFS=$'\t' read -r author type role is_pr labeled created <<<"$info"
+            [ -n "$created" ] || { echo "#$1: could not read it"; exit 1; }
+
+            if [ "$role" = OWNER ]; then echo "#$1: maintainer, skipped"; return; fi
+            if [ "$type" = Bot ]; then echo "#$1: bot account, skipped"; return; fi
+            if [[ "$created" < "$SINCE" ]]; then echo "#$1: older than the rule, skipped"; return; fi
+            # An edit or a push can turn it into a submission or back, so look every time.
+            if ! adds_a_tool "$1" "$is_pr"; then
+              clear_label "$1" "$labeled"; echo "#$1: not a tool submission, skipped"; return
+            fi
+
+            if has_star "$author"; then clear_label "$1" "$labeled"; echo "#$1: starred"; return; fi
+
+            if [ "$labeled" = false ]; then
+              # Comment first: if it fails, a rerun still finds no label and tries again.
+              gh api "repos/$REPO/issues/$1/comments" -f body="Thanks for the submission. We ask everyone who submits a tool to [star this repo](https://github.com/$REPO) first, and I can't see a star from your account yet. Once you add one, the \`$LABEL\` label comes off by itself and we'll review the tool. If you have starred it and the label is still here after a few minutes, say so in a comment." >/dev/null
+              gh api "repos/$REPO/issues/$1/labels" -f "labels[]=$LABEL" >/dev/null
+              # They may have starred while this was running.
+              if has_star "$author"; then clear_label "$1" true; echo "#$1: starred"; return; fi
+            fi
+            echo "#$1: needs a star"
+          }
+
+          if [ "$EVENT" = watch ]; then
+            waiting=$(gh api --paginate "repos/$REPO/issues?state=open&labels=$LABEL&creator=$STARRED_BY&per_page=100" --jq '.[].number')
+            for n in $waiting; do check "$n"; done
+          else
+            [[ "$NUMBER" =~ ^[0-9]+$ ]] || { echo "Not a number"; exit 1; }
+            check "$NUMBER"
+          fi
