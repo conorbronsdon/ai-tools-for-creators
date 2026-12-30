@@ -87,6 +87,7 @@ MCP servers give AI agents access to real tools and data.
 | [gsc-mcp](https://github.com/conorbronsdon/gsc-mcp) | Google Search Console — search analytics, sitemap submission, URL inspection. Read tools work on a read-only scope; writes ask for the full one. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [yt-analytics-mcp](https://github.com/conorbronsdon/yt-analytics-mcp) | Owner-side YouTube Analytics — watch time, traffic sources, audience retention, geography, and playlist metrics, plus an episode-race tool that re-indexes videos to days-since-their-own-publish so a new episode compares against the last few at the same age. The owner-only half the Data API can't reach: no API key gets you retention or watch time. Nine tools, all reads, `channel==MINE` hardcoded. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [Poptin MCP](https://github.com/Poptin-LTD/Poptin-MCP) | Draft email campaigns, pick an audience, and check popup and signup form results. Hosted; needs a Poptin account, which has a free plan. | [Poptin](https://github.com/Poptin-LTD) |
+| [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) | Compare YouTube channel performance and ad spend using data connected to your workspace. Hosted OAuth; Improvado account required. [MCP Only is $100/month](https://improvado.io/pricing). | [Improvado](https://improvado.io) |
 
 ### Productivity & Workspace
 
