@@ -7,9 +7,9 @@ name: Star check
 
 on:
   issues:
-    types: [opened, edited, reopened, labeled]
+    types: [opened, edited, reopened, labeled, unlabeled]
   pull_request_target:
-    types: [opened, reopened, synchronize]
+    types: [opened, edited, reopened, synchronize]
   watch:
     types: [started] # someone starred the repo
   workflow_dispatch:
@@ -30,7 +30,7 @@ concurrency:
 jobs:
   star:
     # Of the labels, only "submission" matters.
-    if: github.event.action != 'labeled' || github.event.label.name == 'submission'
+    if: github.event.label == null || github.event.label.name == 'submission'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -58,12 +58,11 @@ jobs:
           adds_a_tool() { # number, is it a PR
             local count
             if [ "$2" = true ]; then
-              # Tools in added README.md rows that no removed row already had.
+              # Tools in the first column of added README.md rows that no removed row already had.
               # An edited or moved row keeps its name or its link.
               count=$(gh api --paginate "repos/$REPO/pulls/$1/files?per_page=100" --jq '
                 def tools($sign): map(select(startswith($sign)) | .[1:]
-                  | select(test("^\\s*\\|"))
-                  | capture("\\[(?<name>[^\\]]+)\\](\\((?<link>[^)]+)\\)|\\[[^\\]]*\\])")?);
+                  | capture("^\\s*\\|[^|]*?\\[(?<name>[^\\]]+)\\](\\((?<link>[^)]+)\\)|\\[[^\\]]*\\])")?);
                 .[] | select(.filename == "README.md")
                 | (.patch // error("GitHub sent no diff for README.md, check this PR by hand")) | split("\n")
                 | tools("-") as $old
