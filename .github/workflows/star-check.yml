@@ -7,9 +7,9 @@ name: Star check
 
 on:
   issues:
-    types: [opened]
+    types: [opened, edited, reopened]
   pull_request_target:
-    types: [opened, synchronize]
+    types: [opened, reopened, synchronize]
   watch:
     types: [started] # someone starred the repo
   workflow_dispatch:
