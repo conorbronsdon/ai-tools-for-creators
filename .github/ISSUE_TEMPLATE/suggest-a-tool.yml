@@ -1,6 +1,7 @@
 name: Suggest a tool
 description: Suggest a skill, MCP server or tool for the list. Makers are welcome to submit their own.
 title: "Tool: "
+labels: ["question"]
 body:
   - type: markdown
     attributes:
