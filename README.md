@@ -168,6 +168,7 @@ Standalone tools that run in the browser. No agent, no install.
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
 | [TranscriptWorks](https://transcriptworks.com/auto-subtitle-generator) | Free subtitle generator with no sign-up. Drop in a video, fix any line, then save an SRT file or an MP4 with the captions burned in. | [TranscriptWorks](https://transcriptworks.com) |
 | [Music to Video AI](https://musictovideo.im/) | Turn a song into a music video. The beat visualizer is free and exports short clips; AI-generated scenes need paid credits. | [@tengbot](https://github.com/tengbot) |
+| [FastFaceSwap](https://fastfaceswap.live/) | Swap your face or restyle your camera (anime, 3D) live in video calls and streams. Runs in the browser, as a Chrome extension with a virtual camera, or as a Windows and Mac app; rendering happens on cloud GPUs. Use only faces you have consent for. 18 free credits on sign-up with no card; 1080p and no watermark need a paid credit pack. | [FastFaceSwap](https://fastfaceswap.live/) |
 
 ## How to Use These
 
