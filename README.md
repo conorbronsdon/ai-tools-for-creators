@@ -168,7 +168,7 @@ Standalone tools that run in the browser. No agent, no install.
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
 | [TranscriptWorks](https://transcriptworks.com/auto-subtitle-generator) | Free subtitle generator with no sign-up. Drop in a video, fix any line, then save an SRT file or an MP4 with the captions burned in. | [TranscriptWorks](https://transcriptworks.com) |
 | [Music to Video AI](https://musictovideo.im/) | Turn a song into a music video. The beat visualizer is free and exports short clips; AI-generated scenes need paid credits. | [@tengbot](https://github.com/tengbot) |
-| [FastFaceSwap](https://fastfaceswap.live/) | Swap your face or restyle your camera (anime, 3D) live in the browser, rendered on cloud GPUs. Using it in video calls and streams takes the Chrome extension or the Windows/Mac app plus a paid credit pack, which also unlocks 1080p and removes the watermark. Use only faces you have consent for. Sign-up includes 18 free credits (60 seconds), no card needed. | [FastFaceSwap](https://fastfaceswap.live/) |
+| [FastFaceSwap](https://fastfaceswap.live/) | Swap your face or restyle your camera (anime, 3D) live in the browser, rendered on cloud GPUs. Using it in video calls and streams takes the Chrome extension or the Windows/Mac app plus a paid credit pack or subscription, which also unlocks 1080p and removes the watermark. Use only faces you have consent for. Sign-up includes 18 free credits (60 seconds), no card needed. | [FastFaceSwap](https://fastfaceswap.live/) |
 
 ## How to Use These
 
