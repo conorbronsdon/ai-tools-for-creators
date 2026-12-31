@@ -48,11 +48,21 @@ jobs:
           set -euo pipefail
           LABEL=needs-star
 
+          # An Actions token can't list who starred a repo (HTTP 403), but it can list what
+          # someone starred, newest first. A page can be short, so stop at an empty one, and
+          # after 1,000 stars so one account can't use up the API allowance.
           has_star() {
-            local logins
-            logins=$(gh api --paginate "repos/$REPO/stargazers?per_page=100" --jq '.[].login') || exit 1
-            logins=$'\n'"${logins,,}"$'\n'
-            [[ "$logins" == *$'\n'"${1,,}"$'\n'* ]]
+            local page count found out
+            # The star that started this run is proof enough.
+            if [ "$EVENT" = watch ] && [ "${1,,}" = "${STARRED_BY,,}" ]; then return 0; fi
+            for page in {1..10}; do
+              out=$(gh api "users/$1/starred?per_page=100&page=$page" --jq '
+                [length, any(.[]; (.full_name | ascii_downcase) == (env.REPO | ascii_downcase))] | @tsv') || exit 1
+              IFS=$'\t' read -r count found <<<"$out"
+              if [ "$found" = true ]; then return 0; fi
+              if [ "$count" = 0 ]; then return 1; fi
+            done
+            return 1
           }
 
           adds_a_tool() { # number, is it a PR
