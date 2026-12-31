@@ -146,6 +146,7 @@ Tools for visual, video, and audio production. The useful pattern is a handoff: 
 | [FluidCut](https://github.com/kumard3/fluidcut-skill) | Agent skill that cuts retakes from a recording and adds captions, with an edit plan you can check before rendering. Mac only; needs Node 20+ and FFmpeg. Three looks are free, more are paid. | [@kumard3](https://github.com/kumard3) |
 | [Claude Motion MCP Starter](https://github.com/tengbot/claude-motion-mcp-starter) | Setup files that connect Claude or Cursor to NENE Video's hosted MCP server, which plans motion graphics and writes the code for them. Planning is free with no login; cloud renders need paid credits. | [@tengbot](https://github.com/tengbot) |
 | [Arkian](https://arkian.ai/) | Translate a script and get narration in each language as MP3 or WAV, through ChatGPT or Codex. It also localizes app text. Paid plans, with one small job free. | [Arkian](https://arkian.ai/) |
+| [recue](https://github.com/conorbronsdon/recue) | Fix podcast timestamps after an edit. Give it the old and new audio, and this Python command-line tool writes copies of your chapters, transcripts and show notes with the right times. Runs locally with ffmpeg; no AI model or account needed. | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ## Benchmarks & Evaluation
 
